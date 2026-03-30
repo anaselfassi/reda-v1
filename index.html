@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet AMAN | Changeons notre ville</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            primary: '#1e293b',
+                            accent: '#0ea5e9',
+                            light: '#e0f2fe',
+                            danger: '#ef4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom animations for the prototype section */
+        @keyframes scan {
+            0% { top: 0; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .scanner-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #0ea5e9;
+            box-shadow: 0 0 10px #0ea5e9, 0 0 20px #0ea5e9;
+            animation: scan 3s infinite linear;
+        }
+        @keyframes pulse-border {
+            0% { border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { border-color: rgba(239, 68, 68, 1); box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+            100% { border-color: rgba(239, 68, 68, 0.4); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .alert-box {
+            animation: pulse-border 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-slate-50 antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-brand-accent text-white flex items-center justify-center text-xl font-bold shadow-lg shadow-brand-accent/30">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-brand-dark">Projet <span class="text-brand-accent">AMAN</span></span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#contexte" class="text-sm font-semibold text-gray-600 hover:text-brand-accent transition-colors">Contexte</a>
+                    <a href="#probleme" class="text-sm font-semibold text-gray-600 hover:text-brand-accent transition-colors">Le Problème</a>
+                    <a href="#solution" class="text-sm font-semibold text-gray-600 hover:text-brand-accent transition-colors">Notre Solution</a>
+                    <a href="#prototype" class="text-sm font-semibold text-gray-600 hover:text-brand-accent transition-colors">Prototype</a>
+                    <a href="#plan" class="px-5 py-2.5 rounded-full bg-brand-dark text-white text-sm font-semibold hover:bg-brand-accent transition-colors shadow-md">Plan d'action</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-accent focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#contexte" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50">Contexte</a>
+                <a href="#probleme" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50">Le Problème</a>
+                <a href="#solution" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50">Notre Solution</a>
+                <a href="#prototype" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-accent hover:bg-gray-50">Prototype</a>
+                <a href="#plan" class="block px-3 py-2 rounded-md text-base font-medium text-brand-accent hover:bg-gray-50">Plan d'action</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-brand-dark text-white">
+        <!-- Abstract background elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-1/2 -right-1/4 w-[1000px] h-[1000px] rounded-full bg-brand-accent/20 blur-3xl opacity-50"></div>
+            <div class="absolute -bottom-1/2 -left-1/4 w-[800px] h-[800px] rounded-full bg-blue-600/20 blur-3xl opacity-50"></div>
+            <!-- Grid pattern overlay -->
+            <div class="absolute inset-0" style="background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 30px 30px;"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-brand-light text-sm font-semibold tracking-wider mb-6">
+                <i class="fa-solid fa-lightbulb text-yellow-400 mr-2"></i> Programme d’innovation entrepreneuriale
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Changeons notre ville avec <br class="hidden md:block"/> l'Intelligence Artificielle.
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-300 mb-10">
+                Le projet AMAN déploie des caméras intelligentes pour analyser, détecter et prévenir les actes criminels en temps réel. Pour une ville moderne et sécurisée.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#solution" class="px-8 py-4 rounded-full bg-brand-accent text-white font-bold text-lg hover:bg-sky-400 transition-all shadow-[0_0_20px_rgba(14,165,233,0.4)] hover:shadow-[0_0_30px_rgba(14,165,233,0.6)] transform hover:-translate-y-1">
+                    Découvrir la solution
+                </a>
+                <a href="#probleme" class="px-8 py-4 rounded-full bg-white/10 text-white font-bold text-lg hover:bg-white/20 border border-white/20 transition-all backdrop-blur-sm">
+                    Comprendre le problème
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Introduction & Contexte -->
+    <section id="contexte" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-brand-accent font-bold tracking-wide uppercase text-sm mb-3">Introduction Générale</h2>
+                    <h3 class="text-3xl font-bold text-brand-dark mb-6">Un projet né d'un besoin réel</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                        Dans le cadre du <strong>programme d’innovation entrepreneuriale</strong>, qui a pour objectif de développer l’esprit d’initiative, la créativité et la capacité des jeunes à proposer des solutions concrètes, nous avons choisi de travailler sur un problème réel qui touche directement notre ville.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        Ce programme nous permet d’analyser notre environnement et de proposer des idées innovantes pour améliorer la qualité de vie des citoyens.
+                    </p>
+                </div>
+                <div class="bg-brand-light p-8 rounded-2xl relative">
+                    <div class="absolute -top-6 -right-6 w-12 h-12 bg-brand-accent rounded-full flex items-center justify-center text-white text-xl shadow-lg">
+                        <i class="fa-solid fa-quote-right"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-4 flex items-center gap-3">
+                        <i class="fa-solid fa-magnifying-glass-chart text-brand-accent"></i>
+                        Notre Méthodologie
+                    </h4>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                            <span><strong>Observation :</strong> Étude sur le terrain pour identifier les zones les plus touchées.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                            <span><strong>Sondage :</strong> Réalisation d'un questionnaire (QCM) auprès d'un groupe de citoyens.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check-circle text-green-500 mt-1"></i>
+                            <span><strong>Analyse :</strong> Traitement des résultats pour proposer une solution efficace, réaliste et adaptée.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Le Problème -->
+    <section id="probleme" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-danger font-bold tracking-wide uppercase text-sm mb-3">Le Constat</h2>
+                <h3 class="text-3xl font-bold text-brand-dark mb-4">Une insécurité grandissante</h3>
+                <p class="text-gray-600 text-lg">
+                    Le phénomène de vol est devenu très fréquent dans plusieurs zones de la ville (vol à la tire, cambriolages, vols dans les transports publics). Cette situation limite la liberté des citoyens.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Causes -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 bg-red-100 rounded-xl flex items-center justify-center text-red-500 text-2xl mb-6">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-4">Les Causes</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-minus text-red-400 text-xs"></i> Manque de surveillance</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-minus text-red-400 text-xs"></i> Chômage et pauvreté</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-minus text-red-400 text-xs"></i> Absence de solutions modernes</li>
+                    </ul>
+                </div>
+
+                <!-- Stat -->
+                <div class="bg-brand-dark rounded-2xl p-8 shadow-xl text-white flex flex-col items-center justify-center text-center transform md:-translate-y-4">
+                    <div class="text-6xl font-black text-brand-accent mb-2">70%</div>
+                    <h4 class="text-lg font-bold mb-3">Sentiment d'insécurité</h4>
+                    <p class="text-gray-300 text-sm">
+                        L’analyse de notre QCM de terrain montre que plus de 70% des personnes interrogées se sentent en insécurité dans les espaces publics.
+                    </p>
+                </div>
+
+                <!-- Conséquences -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-500 text-2xl mb-6">
+                        <i class="fa-solid fa-link-slash"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-dark mb-4">Les Conséquences</h4>
+                    <ul class="space-y-2 text-gray-600">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-minus text-orange-400 text-xs"></i> Peur constante chez les citoyens</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-minus text-orange-400 text-xs"></i> Pertes économiques (commerçants)</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-minus text-orange-400 text-xs"></i> Baisse de la confiance sociale</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- La Solution (Projet AMAN) -->
+    <section id="solution" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-16 gap-8">
+                <div class="md:w-1/2">
+                    <h2 class="text-brand-accent font-bold tracking-wide uppercase text-sm mb-3">La Solution Innovante</h2>
+                    <h3 class="text-4xl font-extrabold text-brand-dark mb-4">Projet <span class="text-brand-accent">AMAN</span></h3>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Le projet "AMAN" consiste à installer un système de caméras de surveillance intelligentes équipées d’intelligence artificielle. Contrairement aux caméras classiques, elles analysent les comportements et détectent automatiquement les activités suspectes.
+                    </p>
+                </div>
+                <div class="md:w-1/2 flex justify-end">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-gray-100">
+                            <i class="fa-solid fa-eye text-3xl text-brand-accent mb-3"></i>
+                            <h5 class="font-bold text-gray-800">Vision</h5>
+                            <p class="text-sm text-gray-600 mt-2">Créer une ville moderne, intelligente et sécurisée.</p>
+                        </div>
+                        <div class="bg-brand-dark p-6 rounded-2xl border border-brand-dark text-white">
+                            <i class="fa-solid fa-microchip text-3xl text-brand-accent mb-3"></i>
+                            <h5 class="font-bold">Mission</h5>
+                            <p class="text-sm text-gray-300 mt-2">Utiliser l'IA pour prévenir les actes criminels.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Caractère innovant et Avantages -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="p-6 bg-slate-50 rounded-2xl border border-gray-100 hover:border-brand-accent transition-colors group">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-brand-dark shadow-sm mb-4 group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">IA Avancée</h4>
+                    <p class="text-sm text-gray-600">Utilisation de l’intelligence artificielle dans la sécurité urbaine pour la reconnaissance faciale.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="p-6 bg-slate-50 rounded-2xl border border-gray-100 hover:border-brand-accent transition-colors group">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-brand-dark shadow-sm mb-4 group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">Temps Réel</h4>
+                    <p class="text-sm text-gray-600">Analyse automatique et détection des comportements suspects en temps réel.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="p-6 bg-slate-50 rounded-2xl border border-gray-100 hover:border-brand-accent transition-colors group">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-brand-dark shadow-sm mb-4 group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">Alerte Rapide</h4>
+                    <p class="text-sm text-gray-600">Système d’alerte envoyé immédiatement aux autorités compétentes en cas de danger.</p>
+                </div>
+                <!-- Feature 4 -->
+                <div class="p-6 bg-slate-50 rounded-2xl border border-gray-100 hover:border-brand-accent transition-colors group">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-brand-dark shadow-sm mb-4 group-hover:bg-brand-accent group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-city"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">Smart City</h4>
+                    <p class="text-sm text-gray-600">Intégration totale dans le concept de ville intelligente pour un environnement connecté.</p>
+                </div>
+            </div>
+
+            <div class="mt-12 p-8 bg-blue-50 rounded-2xl flex flex-col md:flex-row items-center justify-between border border-blue-100">
+                <div class="mb-6 md:mb-0 md:mr-8">
+                    <h4 class="text-xl font-bold text-brand-dark mb-2">Un projet collaboratif</h4>
+                    <p class="text-gray-700">La mise en œuvre nécessite une collaboration (partenariats) entre des entreprises en technologie, des sociétés de sécurité et les autorités locales.</p>
+                </div>
+                <div class="flex -space-x-4">
+                    <div class="w-12 h-12 rounded-full border-2 border-white bg-blue-200 flex items-center justify-center text-blue-600 font-bold z-30"><i class="fa-solid fa-building"></i></div>
+                    <div class="w-12 h-12 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center text-gray-600 font-bold z-20"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="w-12 h-12 rounded-full border-2 border-white bg-red-200 flex items-center justify-center text-red-600 font-bold z-10"><i class="fa-solid fa-landmark"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prototype (Simulation) -->
+    <section id="prototype" class="py-20 bg-brand-dark text-white overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-brand-accent font-bold tracking-wide uppercase text-sm mb-3">Démonstration</h2>
+                <h3 class="text-3xl font-bold mb-4">Le Prototype AMAN</h3>
+                <p class="text-gray-400 text-lg">
+                    Pour illustrer notre idée, voici une maquette représentant l'interface de notre système. Elle montre comment la caméra détecte un comportement suspect et envoie une alerte.
+                </p>
+            </div>
+
+            <!-- UI Mockup -->
+            <div class="max-w-4xl mx-auto bg-gray-900 rounded-2xl border border-gray-700 shadow-2xl overflow-hidden flex flex-col">
+                <!-- Mac-like Header -->
+                <div class="bg-gray-800 px-4 py-3 border-b border-gray-700 flex items-center justify-between">
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="text-xs font-mono text-gray-400">AMAN Security System v1.0</div>
+                    <div><i class="fa-solid fa-wifi text-gray-400"></i></div>
+                </div>
+                
+                <!-- Main App Area -->
+                <div class="flex flex-col md:flex-row h-auto md:h-[400px]">
+                    <!-- Camera View -->
+                    <div class="relative flex-grow bg-black overflow-hidden border-r border-gray-800 group">
+                        <!-- Grid overlay -->
+                        <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 20px 20px;"></div>
+                        
+                        <!-- Video Placeholder Elements -->
+                        <div class="absolute top-4 left-4 flex flex-col gap-1 z-10">
+                            <span class="bg-black/50 text-white text-xs px-2 py-1 rounded border border-gray-700 backdrop-blur font-mono flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> CAM-04 (Centre-Ville)
+                            </span>
+                            <span class="bg-black/50 text-gray-400 text-xs px-2 py-1 rounded border border-gray-700 backdrop-blur font-mono">
+                                <span id="clock">14:23:45</span>
+                            </span>
+                        </div>
+
+                        <!-- Scanner animation -->
+                        <div class="scanner-line"></div>
+
+                        <!-- Scene Simulation -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-80">
+                            <!-- Normal person -->
+                            <div class="absolute left-1/4 top-1/2 transform -translate-y-1/2 text-gray-500 text-6xl">
+                                <i class="fa-solid fa-person-walking"></i>
+                                <div class="absolute -inset-4 border border-green-500/50 rounded-lg">
+                                    <span class="absolute -top-5 left-0 text-[10px] text-green-500 font-mono bg-black/80 px-1">ID:402 - NORMAL</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Suspect person (Alert target) -->
+                            <div class="absolute right-1/3 top-1/2 transform -translate-y-1/2 text-gray-300 text-6xl alert-box border-2 border-red-500 border-dashed rounded-lg p-4">
+                                <i class="fa-solid fa-person-running"></i>
+                                <div class="absolute -top-6 -left-2 text-xs text-red-500 font-mono bg-black/80 px-2 py-1 border border-red-500 rounded whitespace-nowrap z-20 font-bold flex items-center gap-1">
+                                    <i class="fa-solid fa-triangle-exclamation"></i> MOUVEMENT SUSPECT (98%)
+                                </div>
+                                <!-- Crosshairs -->
+                                <div class="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-red-500 -translate-x-1 -translate-y-1"></div>
+                                <div class="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-red-500 translate-x-1 -translate-y-1"></div>
+                                <div class="absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-red-500 -translate-x-1 translate-y-1"></div>
+                                <div class="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-red-500 translate-x-1 translate-y-1"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="w-full md:w-64 bg-gray-900 p-4 flex flex-col gap-4">
+                        <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">Journal d'Alertes</h4>
+                        
+                        <!-- Alert Item -->
+                        <div class="bg-red-950/40 border border-red-900/50 rounded p-3 relative overflow-hidden">
+                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-red-500"></div>
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="text-xs font-bold text-red-400">ALERTE ROUGE</span>
+                                <span class="text-[10px] text-gray-500">A l'instant</span>
+                            </div>
+                            <p class="text-xs text-gray-300">Vol à la tire suspecté.</p>
+                            <p class="text-[10px] text-gray-500 mt-1">Secteur: Marché Central</p>
+                            <button class="mt-2 w-full py-1.5 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-phone"></i> Aviser Police
+                            </button>
+                        </div>
+
+                        <!-- Normal Log -->
+                        <div class="bg-gray-800 border border-gray-700 rounded p-3 relative overflow-hidden opacity-50">
+                            <div class="absolute left-0 top-0 bottom-0 w-1 bg-green-500"></div>
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="text-xs font-bold text-green-400">INFO</span>
+                                <span class="text-[10px] text-gray-500">- 5m</span>
+                            </div>
+                            <p class="text-xs text-gray-300">Patrouille détectée.</p>
+                        </div>
+                        
+                        <!-- System Status -->
+                        <div class="mt-auto pt-4 border-t border-gray-800">
+                            <div class="flex justify-between items-center text-xs text-gray-400 mb-2">
+                                <span>IA Core</span>
+                                <span class="text-green-400">En ligne</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-1.5">
+                                <div class="bg-brand-accent h-1.5 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan d'Action -->
+    <section id="plan" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-accent font-bold tracking-wide uppercase text-sm mb-3">Feuille de Route</h2>
+                <h3 class="text-3xl font-bold text-brand-dark">Notre Plan d'Action</h3>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <!-- Timeline container -->
+                <div class="relative border-l-2 border-gray-100 ml-4 md:ml-0 md:border-l-0">
+                    <!-- Line for desktop -->
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gray-100 -translate-y-1/2 z-0"></div>
+                    
+                    <div class="flex flex-col md:flex-row justify-between relative z-10 gap-8 md:gap-4">
+                        
+                        <!-- Step 1 -->
+                        <div class="relative pl-8 md:pl-0 md:flex-1 md:text-center group">
+                            <div class="absolute left-[-9px] top-1 md:relative md:left-auto md:top-auto md:mx-auto w-5 h-5 rounded-full border-4 border-white bg-brand-accent mb-4 transition-transform group-hover:scale-150"></div>
+                            <div class="md:bg-white md:p-4 rounded-xl md:shadow-sm md:border md:border-gray-50">
+                                <div class="text-brand-accent font-black text-xl mb-1">01</div>
+                                <h4 class="font-bold text-gray-800 mb-2 text-sm">Étude & Identification</h4>
+                                <p class="text-xs text-gray-500">Réaliser une étude approfondie pour identifier les zones prioritaires.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="relative pl-8 md:pl-0 md:flex-1 md:text-center group">
+                            <div class="absolute left-[-9px] top-1 md:relative md:left-auto md:top-auto md:mx-auto w-5 h-5 rounded-full border-4 border-white bg-brand-accent mb-4 transition-transform group-hover:scale-150"></div>
+                            <div class="md:bg-white md:p-4 rounded-xl md:shadow-sm md:border md:border-gray-50">
+                                <div class="text-brand-accent font-black text-xl mb-1">02</div>
+                                <h4 class="font-bold text-gray-800 mb-2 text-sm">Installation</h4>
+                                <p class="text-xs text-gray-500">Acheter et installer les caméras dans les points stratégiques.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="relative pl-8 md:pl-0 md:flex-1 md:text-center group">
+                            <div class="absolute left-[-9px] top-1 md:relative md:left-auto md:top-auto md:mx-auto w-5 h-5 rounded-full border-4 border-white bg-brand-accent mb-4 transition-transform group-hover:scale-150"></div>
+                            <div class="md:bg-white md:p-4 rounded-xl md:shadow-sm md:border md:border-gray-50">
+                                <div class="text-brand-accent font-black text-xl mb-1">03</div>
+                                <h4 class="font-bold text-gray-800 mb-2 text-sm">Développement IA</h4>
+                                <p class="text-xs text-gray-500">Développer et mettre en place le système intelligent logiciel.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="relative pl-8 md:pl-0 md:flex-1 md:text-center group">
+                            <div class="absolute left-[-9px] top-1 md:relative md:left-auto md:top-auto md:mx-auto w-5 h-5 rounded-full border-4 border-white bg-brand-accent mb-4 transition-transform group-hover:scale-150"></div>
+                            <div class="md:bg-white md:p-4 rounded-xl md:shadow-sm md:border md:border-gray-50">
+                                <div class="text-brand-accent font-black text-xl mb-1">04</div>
+                                <h4 class="font-bold text-gray-800 mb-2 text-sm">Tests</h4>
+                                <p class="text-xs text-gray-500">Tester le système en conditions réelles afin de garantir son efficacité.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="relative pl-8 md:pl-0 md:flex-1 md:text-center group">
+                            <div class="absolute left-[-9px] top-1 md:relative md:left-auto md:top-auto md:mx-auto w-5 h-5 rounded-full border-4 border-white bg-brand-dark mb-4 transition-transform group-hover:scale-150 shadow-[0_0_10px_rgba(15,23,42,0.5)]"></div>
+                            <div class="md:bg-white md:p-4 rounded-xl md:shadow-sm md:border md:border-gray-50">
+                                <div class="text-brand-dark font-black text-xl mb-1">05</div>
+                                <h4 class="font-bold text-gray-800 mb-2 text-sm">Lancement</h4>
+                                <p class="text-xs text-gray-500">Lancer officiellement le projet et assurer son suivi à long terme.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Conclusion -->
+    <footer class="bg-brand-dark text-white pt-16 pb-8 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gray-800/50 rounded-2xl p-8 md:p-12 mb-12 text-center border border-gray-700">
+                <i class="fa-solid fa-city text-4xl text-brand-accent mb-6"></i>
+                <h3 class="text-2xl font-bold mb-4">Conclusion du Projet</h3>
+                <p class="text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                    Le projet <span class="font-bold text-white">"AMAN"</span> représente une solution innovante, réaliste et efficace pour lutter contre le phénomène de vol dans notre ville. Grâce à l’utilisation des technologies modernes, il est possible d’améliorer la sécurité publique et de créer un environnement plus sûr pour tous. Ce projet montre également que <span class="text-brand-accent font-semibold">les jeunes peuvent jouer un rôle important dans le développement et l’amélioration de leur société.</span>
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-gray-800">
+                <div class="flex items-center gap-2 mb-4 md:mb-0">
+                    <i class="fa-solid fa-shield-halved text-brand-accent"></i>
+                    <span class="font-bold text-xl tracking-tight">AMAN</span>
+                </div>
+                <p class="text-gray-500 text-sm">
+                    &copy; 2026 Projet Changeons notre ville. Programme d’innovation entrepreneuriale.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for mobile menu & clock -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Simple Clock for Prototype UI
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('fr-FR', { hour12: false });
+            document.getElementById('clock').textContent = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
